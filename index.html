@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Ayya! 🧡</title>
+
+  <!-- Google Fonts: Playfair Display (Serif Romantis), Patrick Hand (Handwritten), Quicksand (Soft Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vanilla: '#FFF8F3',
+            sunset: '#F7B28E',
+            terracotta: '#D97757',
+            amberGlow: '#F3A847',
+            coral: '#F29E8E',
+            espresso: '#432E25',
+            apricot: '#FBD2B5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            hand: ['"Patrick Hand"', 'cursive'],
+            sans: ['"Quicksand"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --vanilla: #FFF8F3;
+      --sunset: #F7B28E;
+      --terracotta: #D97757;
+      --amber: #F3A847;
+      --coral: #F29E8E;
+      --espresso: #432E25;
+    }
+
+    body {
+      background-color: var(--vanilla);
+      color: var(--espresso);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       TAHAP 1: ANIMASI AMPLOP & CAHAYA RADIAL
+       ========================================== */
+    .sunset-radial-bg {
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(255, 232, 194, 0.85) 0%,
+        rgba(243, 168, 71, 0.35) 26%,
+        #F7B28E 65%,
+        #EE9C78 100%
+      );
+    }
+
+    .envelope-wrapper {
+      perspective: 1100px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 290px;
+      height: 196px;
+      background: #C86445;
+      border-radius: 14px;
+      box-shadow: 0 22px 45px -10px rgba(67, 46, 37, 0.28),
+                  0 0 40px rgba(243, 168, 71, 0.35);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .envelope {
+        width: 340px;
+        height: 226px;
+      }
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 28px 55px -10px rgba(67, 46, 37, 0.34),
+                  0 0 55px rgba(243, 168, 71, 0.55);
+    }
+
+    /* Kartu surat kecil yang menyembul saat amplop dibuka */
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 165px;
+      background: #FFF8F3;
+      border-radius: 10px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(67, 46, 37, 0.12);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    /* Kantong depan amplop */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #DF8162 0%, #D97757 50%, #C96647 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(67, 46, 37, 0.08), transparent 45%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* Tutup atas amplop */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #E58A6C 0%, #D97757 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 4px 6px rgba(67, 46, 37, 0.14));
+    }
+
+    /* Segel lilin berbentuk hati */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -38%);
+      z-index: 5;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope.is-open .wax-seal {
+      transform: translate(-50%, -65%) scale(0.75);
+      opacity: 0;
+    }
+
+    .envelope.is-open .envelope-letter {
+      transform: translateY(-95px);
+    }
+
+    /* Animasi mengambang halus */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 3.8s ease-in-out infinite;
+    }
+
+    /* ==========================================
+       BINGKAI FOTO STIKER / PERANGKO
+       ========================================== */
+    .stamp-frame {
+      position: relative;
+      padding: 16px;
+      background-color: #FAD2BA;
+      background-image: radial-gradient(#FFF8F3 56%, transparent 58%);
+      background-size: 22px 22px;
+      background-position: -11px -11px;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px -12px rgba(217, 119, 87, 0.35),
+                  0 6px 15px rgba(67, 46, 37, 0.08);
+    }
+
+    .stamp-inner {
+      background: #FFF8F3;
+      padding: 10px;
+      border-radius: 6px;
+      border: 2px dashed rgba(217, 119, 87, 0.35);
+    }
+
+    /* ==========================================
+       TAHAP 3: BOTOL KACA, FAIRY LIGHTS & ORIGAMI
+       ========================================== */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    @keyframes gentleSwayAlt {
+      0%, 100% { transform: rotate(3.2deg); }
+      50% { transform: rotate(-3.2deg); }
+    }
+
+    .origami-hanger {
+      transform-origin: top center;
+      animation: gentleSway 4.2s ease-in-out infinite;
+    }
+
+    .origami-hanger.alt {
+      animation: gentleSwayAlt 4.8s ease-in-out infinite;
+    }
+
+    .origami-btn {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    }
+
+    .origami-btn:hover {
+      transform: scale(1.16) translateY(-3px);
+      filter: drop-shadow(0 6px 12px rgba(243, 168, 71, 0.55));
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .fairy-bulb {
+      animation: twinkle 2.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes starSparkle {
+      0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.15) rotate(12deg); opacity: 1; }
+    }
+
+    .star-unlocked {
+      animation: starSparkle 2s ease-in-out infinite;
+    }
+
+    /* ==========================================
+       PEMUTAR MUSIK EQUALIZER
+       ========================================== */
+    @keyframes eqBar1 {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    @keyframes eqBar2 {
+      0%, 100% { height: 16px; }
+      50% { height: 5px; }
+    }
+    @keyframes eqBar3 {
+      0%, 100% { height: 9px; }
+      50% { height: 20px; }
+    }
+    @keyframes eqBar4 {
+      0%, 100% { height: 14px; }
+      50% { height: 7px; }
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background-color: #FFF8F3;
+      height: 6px;
+      transition: height 0.25s ease;
+    }
+
+    .is-playing .eq-bar:nth-child(1) { animation: eqBar1 0.85s ease-in-out infinite; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqBar2 0.7s ease-in-out infinite; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqBar3 0.95s ease-in-out infinite; }
+    .is-playing .eq-bar:nth-child(4) { animation: eqBar4 0.75s ease-in-out infinite; }
+
+    /* ==========================================
+       JEMURAN POLAROID GALERI
+       ========================================== */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 12px 12px 20px 12px;
+      border-radius: 4px;
+      box-shadow: 0 14px 28px -8px rgba(67, 46, 37, 0.16),
+                  0 2px 6px rgba(217, 119, 87, 0.1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 22px 36px -8px rgba(217, 119, 87, 0.28);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sunset/40 selection:text-espresso">
+
+  <!-- =================================================================
+       FILE LAGU UTAMA
+       Ganti src="lover-taylor-swift.mp3" dengan file lagu di folder project
+       ================================================================= -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="lover-taylor-swift.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Canvas Konfeti (Muncul saat ke-6 origami berhasil dibuka) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- =================================================================
+       FLOATING AUDIO PLAYER (PILL-SHAPED WIDGET)
+       Muncul setelah amplop dibuka
+       ================================================================= -->
+  <div
+    id="audioPlayer"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 opacity-0 translate-y-6 pointer-events-none transition-all duration-700"
+  >
+    <div
+      class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-terracotta text-vanilla shadow-xl shadow-terracotta/30 border border-vanilla/30 backdrop-blur-md"
+    >
+      <!-- Tombol Play / Pause -->
+      <button
+        id="playPauseBtn"
+        type="button"
+        aria-label="Play or Pause Music"
+        class="w-9 h-9 rounded-full bg-vanilla text-terracotta flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-transform"
+      >
+        <!-- Ikon Play -->
+        <svg id="iconPlay" class="w-4 h-4 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <!-- Ikon Pause -->
+        <svg id="iconPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
+      </button>
+
+      <!-- Info Lagu -->
+      <div class="leading-tight pr-1">
+        <p class="font-serif font-semibold text-sm tracking-wide text-vanilla">Lover</p>
+        <p class="font-sans text-[11px] text-vanilla/85">Taylor Swift</p>
+      </div>
+
+      <!-- Equalizer Animasi -->
+      <div id="equalizer" class="flex items-end gap-[3px] h-5 px-1">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+    </div>
+
+    <!-- Pemberitahuan halus jika file mp3 belum diletakkan di folder -->
+    <p
+      id="audioMissingHint"
+      class="hidden mt-1.5 text-[11px] text-right font-sans text-espresso/80 bg-vanilla/90 px-2.5 py-1 rounded-full shadow-sm border border-sunset/50"
+    >
+      Tambahkan file <code class="font-semibold">lover-taylor-swift.mp3</code> di folder
+    </p>
+  </div>
+
+  <!-- =================================================================
+       TAHAP 1: LANDING SCREEN (AMPLOP SUNSET)
+       ================================================================= -->
+  <section
+    id="landingScreen"
+    class="fixed inset-0 z-30 sunset-radial-bg flex flex-col items-center justify-center px-6 text-center transition-all duration-1000 ease-in-out"
+  >
+    <!-- Partikel kilau lembut dekoratif -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-[18%] left-[15%] w-2.5 h-2.5 rounded-full bg-vanilla/60 blur-[1px] animate-pulse"></div>
+      <div class="absolute top-[25%] right-[18%] w-3 h-3 rounded-full bg-amberGlow/70 blur-[1px] animate-pulse"></div>
+      <div class="absolute bottom-[22%] left-[22%] w-2 h-2 rounded-full bg-vanilla/70 animate-pulse"></div>
+      <div class="absolute bottom-[28%] right-[20%] w-2.5 h-2.5 rounded-full bg-vanilla/50 animate-pulse"></div>
+    </div>
+
+    <!-- Teks Pembuka Serif Putih Gading -->
+    <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#FFF9F2] drop-shadow-sm mb-10 tracking-wide animate-float-soft">
+      I have something for you.
+    </p>
+
+    <!-- Komponen Amplop Terracotta dengan Segel Lilin Hati -->
+    <div class="envelope-wrapper mb-8">
+      <div
+        id="envelope"
+        role="button"
+        tabindex="0"
+        aria-label="Tap the envelope to open"
+        class="envelope select-none"
+      >
+        <!-- Surat kecil di dalam amplop -->
+        <div class="envelope-letter">
+          <span class="font-hand text-terracotta text-lg sm:text-xl">For my dearest,</span>
+          <span class="font-serif font-bold text-espresso text-2xl sm:text-3xl mt-1">Ayya 🧡</span>
+        </div>
+
+        <!-- Tutup amplop atas -->
+        <div class="envelope-flap"></div>
+
+        <!-- Kantong amplop depan -->
+        <div class="envelope-front"></div>
+
+        <!-- Segel Lilin Emas / Oranye Muda Berbentuk Hati -->
+        <div class="wax-seal">
+          <div class="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#FFE0A3" />
+                  <stop offset="55%" stop-color="#F3A847" />
+                  <stop offset="100%" stop-color="#D97E2E" />
+                </radialGradient>
+              </defs>
+              <!-- Bentuk lilin organik -->
+              <path
+                d="M32 4C37 4 41 6.5 45 7C50 7.6 54 11 56 16C58 21 60 26 59 32C58 38 56 44 52 49C48 54 41 58 33 59C25 60 17 56 12 50C7 44 5 37 5 30C5 23 8 16 13 11C18 6 25 4 32 4Z"
+                fill="url(#waxGrad)"
+              />
+              <!-- Lingkaran dalam stempel -->
+              <circle cx="32" cy="32" r="21" fill="none" stroke="#FFF4DC" stroke-opacity="0.55" stroke-width="1.5" />
+              <!-- Hati di tengah segel -->
+              <path
+                d="M32 42.5C32 42.5 21 35.2 21 27.6C21 23.9 23.9 21 27.4 21C29.5 21 31.2 22.1 32 23.7C32.8 22.1 34.5 21 36.6 21C40.1 21 43 23.9 43 27.6C43 35.2 32 42.5 32 42.5Z"
+                fill="#FFF8F3"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teks Petunjuk -->
+    <p class="font-sans text-sm sm:text-base font-medium text-[#FFF9F2]/95 tracking-wider uppercase flex items-center gap-2">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-amberGlow animate-ping"></span>
+      Tap the envelope to open
+    </p>
+  </section>
+
+  <!-- =================================================================
+       HALAMAN UTAMA (TAHAP 2 & TAHAP 3)
+       ================================================================= -->
+  <main id="mainContent" class="hidden opacity-0 transition-opacity duration-1000 bg-vanilla min-h-screen relative">
+
+    <!-- DEKORASI LELEHAN KRIM PEACH-ORANGE PASTEL DI BAGIAN ATAS LAYAR -->
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        class="w-full h-20 sm:h-28 md:h-36 block"
+      >
+        <!-- Layer Belakang (Soft Coral) -->
+        <path
+          d="M0,0 L1440,0 L1440,72 C1360,115 1290,42 1210,85 C1130,128 1065,52 975,92 C885,132 820,45 720,96 C620,147 550,55 460,92 C370,129 295,48 210,88 C125,128 60,55 0,90 Z"
+          fill="#F29E8E"
+          fill-opacity="0.48"
+        />
+        <!-- Layer Utama (Soft Sunset Peach) -->
+        <path
+          d="M0,0 L1440,0 L1440,56 C1375,98 1310,32 1235,76 C1160,120 1095,128 1045,78 C995,28 935,34 880,92 C825,150 765,120 715,68 C665,16 595,35 540,94 C485,153 415,105 360,62 C305,19 235,38 180,90 C125,142 62,88 0,58 Z"
+          fill="#F7B28E"
+        />
+      </svg>
+    </div>
+
+    <!-- ===============================================================
+         TAHAP 2: HERO & SURAT UCAPAN
+         =============================================================== -->
+    <section id="heroSection" class="max-w-5xl mx-auto px-5 sm:px-8 pt-2 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Kolom Kiri: Bingkai Foto Stiker / Perangko (Sticky di desktop agar seimbang saat membaca surat) -->
+        <div class="lg:col-span-5 flex justify-center lg:sticky lg:top-10 pt-2">
+          <div class="relative max-w-xs sm:max-w-sm w-full -rotate-2 hover:rotate-0 transition-transform duration-500">
+            <!-- Aksen selotip washi peach di pojok atas -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-7 bg-coral/70 backdrop-blur-sm -rotate-2 z-20 rounded-sm shadow-sm border border-vanilla/40"></div>
+
+            <!-- Bingkai Perangko Warm Peach -->
+            <div class="stamp-frame">
+              <div class="stamp-inner">
+                <div class="relative overflow-hidden rounded aspect-[4/5] bg-apricot/40">
+                  <!-- =====================================================
+                       FOTO UTAMA AYYA
+                       Ganti "ayya-birthday.png" dengan foto asli di folder.
+                       Jika belum ada, dummy placeholder otomatis tampil.
+                       ===================================================== -->
+                  <img
+                    id="ayyaHeroPhoto"
+                    src="ayya-birthday.png"
+                    alt="Foto Ulang Tahun Ayya"
+                    class="w-full h-full object-cover"
+                  />
+
+                  <!-- Badge kecil manis di pojok foto -->
+                  <div class="absolute bottom-2.5 right-2.5 bg-vanilla/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-sunset/60">
+                    <span class="font-hand text-terracotta text-sm">Birthday Girl ✨</span>
+                  </div>
+                </div>
+
+                <!-- Catatan tulisan tangan di bawah perangko -->
+                <div class="pt-3 pb-1 text-center">
+                  <p class="font-hand text-espresso/90 text-lg tracking-wide">
+                    mbak ayya sayangg 🧡
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stiker hati kecil melayang -->
+            <div class="absolute -bottom-4 -right-3 w-12 h-12 rounded-full bg-amberGlow/90 text-vanilla flex items-center justify-center shadow-lg rotate-12 border-2 border-vanilla">
+              <span class="text-xl">🎂</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Judul Besar & Isi Surat Ucapan -->
+        <div class="lg:col-span-7 text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sunset/25 text-terracotta font-semibold text-xs uppercase tracking-widest mb-4">
+            <span>✨</span> Special Day for Ayya
+          </div>
+
+          <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-[2.85rem] leading-[1.15] text-terracotta mb-6 drop-shadow-xs">
+            HAPPY BIRTHDAY, SAYANGGG!! 💗🥳
+          </h1>
+
+          <!-- Kartu Surat Ucapan -->
+          <div class="bg-white/75 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-sm border border-sunset/40 relative">
+            <div class="space-y-4 font-hand text-[1.18rem] sm:text-[1.28rem] leading-relaxed text-espresso/95">
+              <p>
+                Semoga di umur yang baru ini banyak hal baik yang datang ke kamu. I hope you get all the happiness you deserve, selalu sehat, dan semua urusan kamu dilancarkan. Semoga hal-hal yang selama ini kamu doakan dan usahakan bisa segera jadi kenyataan yaa sayang 🫂💗
+              </p>
+              <p>
+                I'm really grateful to have you in my life. Makasiii udah selalu ada dan bertahan sejauh ini. I wish we can keep sticking together through all the highs and lows, through every good and bad day. Semoga kita bisa terus saling nemenin, saling nguatin, dan grow together no matter what life throws at us. Jangan pernah bosen sama akuuu ☹️💗
+              </p>
+              <p>
+                And one thing I really want you to know, I'm so proud of you. Aku tahu belakangan ini kamu lagi banyak pikiran, especially soal kerjaan, dan pasti enggak mudah buat ngejalaninnya. Tapi please, jangan terlalu keras sama diri sendiri yaa. Jangan pernah bandingin perjalanan kamu sama orang lain atau pencapaian mereka. Everyone has their own timeline, and just because things haven't worked out yet doesn't mean you're falling behind. Aku percaya kamu punya kemampuan dan potensi yang besar. Kamu udah berusaha sejauh ini, and that means a lot. Aku yakin kesempatan baik buat kamu pasti akan datang di waktu yang tepat 🥺💗
+              </p>
+              <p>
+                You don't have to figure everything out right now. Take your time, one step at a time. Kalau lagi capek atau ngerasa semuanya berat, it's okay to take a break. Aku akan selalu ada di sini buat support kamu, percaya sama kamu, dan jadi orang yang selalu bangga sama kamu, even on the days when you find it hard to believe in yourself.
+              </p>
+              <p>
+                I hope this year is kinder to you and brings you closer to everything you've been wishing for. Semoga masih banyak birthday, cerita, dan little moments yang bisa kita lewatin bareng. Whatever happens, I hope we keep choosing each other and stay together through it all.
+              </p>
+              <p class="pt-2 font-serif font-bold text-terracotta text-xl sm:text-2xl tracking-wide">
+                LOVE YOU SO MUCHHH, SAYANGGG!! 💗🫂
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-sunset/30 flex flex-wrap items-center justify-between gap-2 text-sm font-sans text-espresso/70">
+              <span>Always proud of you &amp; always yours</span>
+              <span class="font-hand text-lg text-terracotta">— With all my love 🧡</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pembatas Estetik -->
+    <div class="max-w-3xl mx-auto px-6 flex items-center gap-4 opacity-75">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-sunset to-sunset"></div>
+      <span class="text-amberGlow text-lg">✦ 🧡 ✦</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-sunset to-sunset"></div>
+    </div>
+
+    <!-- ===============================================================
+         TAHAP 3: BOTOL KACA & 6 GANTUNGAN ORIGAMI INTERAKTIF
+         =============================================================== -->
+    <section id="jarSection" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24 text-center">
+      <!-- Judul Section -->
+      <div class="max-w-xl mx-auto mb-10">
+        <span class="font-hand text-terracotta text-xl">Little Jar of Golden Moments</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-espresso mt-1 mb-3">
+          Our Wishes &amp; Memories
+        </h2>
+        <p class="font-sans text-sm sm:text-base text-espresso/75">
+          Klik origaminya
+        </p>
+      </div>
+
+      <!-- Kontainer Botol Kaca Estetik + 6 Origami Menggantung -->
+      <div class="relative mx-auto w-full max-w-[360px] sm:max-w-[430px] aspect-[430/560] select-none">
+
+        <!-- Pendaran Cahaya Golden Amber di Belakang Botol -->
+        <div
+          class="absolute inset-x-8 top-24 bottom-8 rounded-full bg-amberGlow/20 blur-3xl pointer-events-none"
+        ></div>
+
+        <!-- SVG Botol Kaca, Tutup Gabus Kayu, & Fairy Lights -->
+        <svg
+          viewBox="0 0 430 560"
+          class="w-full h-full drop-shadow-xl"
+          aria-hidden="true"
+        >
+          <defs>
+            <!-- Gradien Tutup Gabus Kayu -->
+            <linearGradient id="corkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B98256" />
+              <stop offset="35%" stop-color="#D49F73" />
+              <stop offset="70%" stop-color="#C78E60" />
+              <stop offset="100%" stop-color="#9E6A42" />
+            </linearGradient>
+
+            <!-- Gradien Badan Kaca Hangat -->
+            <linearGradient id="jarGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDFB" stop-opacity="0.72" />
+              <stop offset="45%" stop-color="#FFF5EB" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#F7B28E" stop-opacity="0.22" />
+            </linearGradient>
+
+            <!-- Cahaya Hangat Dalam Botol -->
+            <radialGradient id="jarInnerGlow" cx="50%" cy="62%" r="48%">
+              <stop offset="0%" stop-color="#F3A847" stop-opacity="0.35" />
+              <stop offset="60%" stop-color="#F7B28E" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#FFF8F3" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Glow Lampu Fairy Lights -->
+            <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7D6" stop-opacity="1" />
+              <stop offset="40%" stop-color="#F3A847" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#F3A847" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Bayangan lembut di bawah botol -->
+          <ellipse cx="215" cy="542" rx="142" ry="12" fill="#432E25" fill-opacity="0.1" />
+
+          <!-- Tutup Gabus Kayu -->
+          <path
+            d="M150,24 L280,24 L272,78 L158,78 Z"
+            fill="url(#corkGrad)"
+            stroke="#8B5A36"
+            stroke-width="1.5"
+          />
+          <!-- Tekstur gabus kayu -->
+          <circle cx="176" cy="40" r="2" fill="#7D4E2D" fill-opacity="0.35" />
+          <circle cx="205" cy="34" r="1.5" fill="#7D4E2D" fill-opacity="0.3" />
+          <circle cx="242" cy="46" r="2.2" fill="#7D4E2D" fill-opacity="0.35" />
+          <circle cx="192" cy="56" r="1.8" fill="#7D4E2D" fill-opacity="0.28" />
+          <circle cx="255" cy="60" r="1.4" fill="#7D4E2D" fill-opacity="0.32" />
+          <line x1="154" y1="24" x2="276" y2="24" stroke="#E7BA92" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Leher Botol Kaca -->
+          <rect
+            x="138" y="68" width="154" height="22" rx="9"
+            fill="#FFFDFB" fill-opacity="0.7"
+            stroke="#DFB39A" stroke-width="2.5"
+          />
+
+          <!-- Badan Utama Toples Kaca -->
+          <path
+            d="M148,90 L282,90 C282,112 365,122 368,185 L368,478 C368,516 340,534 302,534 L128,534 C90,534 62,516 62,478 L62,185 C65,122 148,112 148,90 Z"
+            fill="url(#jarGlassGrad)"
+            stroke="#D9A78E"
+            stroke-width="3"
+          />
+
+          <!-- Pendaran Hangat di Dalam Botol -->
+          <path
+            d="M152,96 L278,96 C278,116 358,128 358,188 L358,475 C358,508 334,524 298,524 L132,524 C96,524 72,508 72,475 L72,188 C72,128 152,116 152,96 Z"
+            fill="url(#jarInnerGlow)"
+          />
+
+          <!-- Kawat Lampu Fairy Lights Berkelok di Dasar & Sisi Botol -->
+          <path
+            d="M95,495 Q135,458 175,492 T258,488 T338,494"
+            fill="none"
+            stroke="#C98744"
+            stroke-width="1.6"
+            stroke-opacity="0.65"
+          />
+          <path
+            d="M84,395 Q118,440 165,425 T275,442 T348,408"
+            fill="none"
+            stroke="#C98744"
+            stroke-width="1.4"
+            stroke-opacity="0.5"
+          />
+
+          <!-- Lampu-lampu Fairy Lights Berpendar (Golden Amber #F3A847) -->
+          <g class="fairy-bulb" style="animation-delay: 0s;">
+            <circle cx="105" cy="488" r="16" fill="url(#bulbGlow)" />
+            <circle cx="105" cy="488" r="4" fill="#FFF7D6" />
+          </g>
+          <g class="fairy-bulb" style="animation-delay: 0.6s;">
+            <circle cx="176" cy="492" r="18" fill="url(#bulbGlow)" />
+            <circle cx="176" cy="492" r="4.5" fill="#FFF7D6" />
+          </g>
+          <g class="fairy-bulb" style="animation-delay: 1.2s;">
+            <circle cx="256" cy="488" r="17" fill="url(#bulbGlow)" />
+            <circle cx="256" cy="488" r="4" fill="#FFF7D6" />
+          </g>
+          <g class="fairy-bulb" style="animation-delay: 1.8s;">
+            <circle cx="326" cy="492" r="16" fill="url(#bulbGlow)" />
+            <circle cx="326" cy="492" r="4" fill="#FFF7D6" />
+          </g>
+          <g class="fairy-bulb" style="animation-delay: 0.4s;">
+            <circle cx="94" cy="410" r="14" fill="url(#bulbGlow)" />
+            <circle cx="94" cy="410" r="3.5" fill="#FFF7D6" />
+          </g>
+          <g class="fairy-bulb" style="animation-delay: 1.5s;">
+            <circle cx="215" cy="442" r="15" fill="url(#bulbGlow)" />
+            <circle cx="215" cy="442" r="3.8" fill="#FFF7D6" />
+          </g>
+          <g class="fairy-bulb" style="animation-delay: 0.9s;">
+            <circle cx="335" cy="422" r="14" fill="url(#bulbGlow)" />
+            <circle cx="335" cy="422" r="3.5" fill="#FFF7D6" />
+          </g>
+
+          <!-- Kilau / Pantulan Kaca di Sisi Kiri & Kanan -->
+          <path
+            d="M84,196 C84,162 108,144 126,136"
+            fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.7"
+          />
+          <line
+            x1="84" y1="220" x2="84" y2="395"
+            stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55"
+          />
+          <line
+            x1="346" y1="210" x2="346" y2="310"
+            stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.4"
+          />
+        </svg>
+
+        <!-- Layer 6 Gantungan Origami Interaktif di Dalam Botol -->
+        <div
+          id="origamiLayer"
+          class="absolute inset-0 pointer-events-none"
+        >
+          <!-- Diisi dinamis oleh JavaScript agar posisi & statusnya sinkron -->
+        </div>
+      </div>
+
+      <!-- Indikator Progres di Bawah Botol -->
+      <div class="mt-8 max-w-sm mx-auto">
+        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white shadow-sm border border-sunset/60">
+          <span class="text-amberGlow text-lg">✦</span>
+          <span id="progressText" class="font-sans font-semibold text-espresso text-sm sm:text-base">
+            0 / 6 Memories Unlocked
+          </span>
+        </div>
+
+        <!-- Bar Progres Halus -->
+        <div class="w-56 h-2 bg-sunset/30 rounded-full mx-auto mt-3 overflow-hidden">
+          <div
+            id="progressBar"
+            class="h-full bg-gradient-to-r from-terracotta to-amberGlow rounded-full transition-all duration-500"
+            style="width: 0%;"
+          ></div>
+        </div>
+
+        <!-- Banner & Tombol yang Muncul Setelah 6/6 Terbuka -->
+        <div
+          id="allUnlockedBox"
+          class="hidden mt-7 p-5 rounded-3xl bg-gradient-to-br from-vanilla via-apricot/40 to-sunset/30 border border-amberGlow/60 shadow-md"
+        >
+          <p class="font-serif italic text-xl text-terracotta mb-1">
+            Yeay! Semua kenangan telah terbuka ✨
+          </p>
+          <p class="font-sans text-xs sm:text-sm text-espresso/80 mb-4">
+            Lihat semua foto &amp; video kenangan kita yang tergantung rapi di jemuran Polaroid!
+          </p>
+          <button
+            id="openGalleryBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta hover:bg-[#C96647] text-vanilla font-sans font-semibold text-sm sm:text-base shadow-lg shadow-terracotta/25 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+          >
+            <span>Lihat Galeri Jemuran Polaroid</span>
+            <span>🧡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         GALERI JEMURAN POLAROID (MUNCUL SAAT 6/6 MEMORI SUDAH DIBUKA)
+         =============================================================== -->
+    <section
+      id="gallerySection"
+      class="hidden max-w-6xl mx-auto px-5 sm:px-8 pb-24 pt-6"
+    >
+      <div class="text-center mb-12">
+        <span class="font-hand text-terracotta text-2xl">All Together Now</span>
+        <h3 class="font-serif font-bold text-3xl sm:text-4xl text-espresso mt-1">
+          Our Polaroid Clothesline
+        </h3>
+        <p class="font-sans text-sm text-espresso/70 mt-2">
+          Klik momen mana saja untuk melihatnya lagi
+        </p>
+      </div>
+
+      <!-- Baris Jemuran 1 & 2 (Otomatis dirangkai oleh JavaScript) -->
+      <div id="clotheslineContainer" class="space-y-14"></div>
+    </section>
+
+    <!-- Footer Hangat -->
+    <footer class="py-10 text-center border-t border-sunset/30 bg-sunset/15">
+      <p class="font-hand text-xl text-terracotta">
+        Happy Birthday, Ayya! May your year be as bright as golden hour 🌅
+      </p>
+    </footer>
+  </main>
+
+  <!-- =================================================================
+       POP-UP KARTU POLAROID SAAT ORIGAMI DIKLIK (RASIO PORTRAIT 3:4)
+       ================================================================= -->
+  <div
+    id="polaroidModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espresso/45 backdrop-blur-md transition-opacity duration-300 opacity-0"
+  >
+    <div
+      id="polaroidModalCard"
+      class="relative bg-white rounded-md p-4 sm:p-5 pb-6 shadow-2xl max-w-xs sm:max-w-sm w-full border border-sunset/40 transform scale-95 transition-transform duration-300"
+    >
+      <!-- Tombol Tutup -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Tutup kartu kenangan"
+        class="absolute -top-3.5 -right-3.5 z-20 w-9 h-9 rounded-full bg-terracotta text-vanilla flex items-center justify-center shadow-lg hover:bg-[#C96647] hover:scale-105 transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Penjepit Hati Oranye di Atas Polaroid -->
+      <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+        <div class="w-7 h-7 rounded-full bg-terracotta flex items-center justify-center shadow-md border-2 border-vanilla">
+          <span class="text-vanilla text-xs">🧡</span>
+        </div>
+      </div>
+
+      <!-- Media Polaroid Portrait (3:4) -->
+      <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-apricot/30 mb-4 border border-espresso/5">
+        <img
+          id="modalPhoto"
+          src=""
+          alt="Foto Kenangan"
+          class="w-full h-full object-cover object-top"
+        />
+        <video
+          id="modalVideo"
+          controls
+          playsinline
+          loop
+          preload="metadata"
+          class="hidden w-full h-full object-cover object-top bg-espresso/10"
+        ></video>
+      </div>
+
+      <!-- Tanggal Momen & Nomor Memori -->
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span
+          id="modalDate"
+          class="inline-block px-3 py-0.5 rounded-full bg-sunset/25 text-terracotta font-sans font-semibold text-xs"
+        ></span>
+        <span
+          id="modalBadge"
+          class="font-hand text-sm text-espresso/60"
+        ></span>
+      </div>
+
+      <!-- Judul & Cerita Singkat -->
+      <h4 id="modalTitle" class="font-serif font-bold text-xl text-espresso mb-1.5"></h4>
+      <p id="modalStory" class="font-hand text-lg leading-snug text-espresso/90"></p>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT INTERAKTIF
+       ================================================================= -->
+  <script>
+    // =================================================================
+    // 1. DUMMY PLACEHOLDER & DETEKSI MEDIA (FOTO .JPG / VIDEO .MP4)
+    //    Otomatis dipakai jika file foto/video asli belum ada di folder.
+    // =================================================================
+    function createDummyPhotoURI(label, emoji, bgStart, bgEnd) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bgStart}" />
+              <stop offset="100%" stop-color="${bgEnd}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#g)" />
+          <circle cx="480" cy="140" r="95" fill="#FFF8F3" fill-opacity="0.28" />
+          <circle cx="110" cy="670" r="130" fill="#F3A847" fill-opacity="0.22" />
+          <rect x="40" y="40" width="520" height="720" rx="24" fill="none" stroke="#FFF8F3" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="12 10" />
+          <text x="300" y="365" text-anchor="middle" font-size="96">${emoji}</text>
+          <text x="300" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#432E25">${label}</text>
+          <text x="300" y="495" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#432E25" opacity="0.72">Dummy Portrait — Ganti di Folder Project</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function isVideoMemory(memory) {
+      if (memory.mediaType) {
+        return memory.mediaType.toLowerCase() === 'video';
+      }
+      return /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(memory.src || '');
+    }
+
+    // Pasang fallback otomatis untuk foto utama Ayya (ayya-birthday.png)
+    const ayyaHeroPhoto = document.getElementById('ayyaHeroPhoto');
+    ayyaHeroPhoto.onerror = function () {
+      this.onerror = null;
+      this.src = createDummyPhotoURI('ayya-birthday.png', '🥳🎈', '#FAD2BA', '#F29E8E');
+    };
+
+    // =================================================================
+    // 2. DATA 6 KENANGAN & KONFIGURASI ORIGAMI DI DALAM BOTOL
+    //    Anda bisa mengisi `src` dengan file FOTO (.jpg/.png) maupun
+    //    file VIDEO (.mp4), contoh:
+    //      src: 'foto1.jpg'   atau   src: 'video1.mp4'
+    // =================================================================
+    const MEMORIES = [
+      {
+        id: 1,
+        src: '1.jpg', // <-- Bisa diganti menjadi 'video1.mp4' atau foto .jpg Anda
+        dummyEmoji: '🌅🧡',
+        dummyColors: ['#FDE2C8', '#F7B28E'],
+        date: '#01',
+        title: 'Where It Started',
+        story: 'aku bakal selalu suka sama suara ketawa kamu pas momen di jogja itu, semoga bisa dengerin itu terus yaa 💗',
+        type: 'crane',
+        color: '#F7B28E', // Soft Sunset Peach
+        shade: '#E39772',
+        left: '25%',
+        top: '17%',
+        stringHeight: 74,
+        altSway: false,
+      },
+      {
+        id: 2,
+        src: '2.gif', // <-- Contoh format video .mp4 (bisa diganti .jpg atau .mp4 lainnya)
+        dummyEmoji: '☕🎬',
+        dummyColors: ['#FFE8CC', '#F3A847'],
+        date: '#02',
+        title: 'Ibarat baru nikah langsung LDR',
+        story: 'trial LDR bentar, eh ternyata kesampean juga LDR lama :(',
+        type: 'plane',
+        color: '#FFF3E6', // Warm Cream
+        shade: '#EBD3BC',
+        left: '50%',
+        top: '16%',
+        stringHeight: 112,
+        altSway: true,
+      },
+      {
+        id: 3,
+        src: '3.jpeg', // <-- Bisa diganti menjadi .mp4 atau .jpg
+        dummyEmoji: '📸🌸',
+        dummyColors: ['#FAD4C0', '#F29E8E'],
+        date: '#03',
+        title: 'Skripsian Bareng',
+        story: 'fourspace sampe subuh & first time dengerin kamu ngorok',
+        type: 'crane',
+        color: '#F29E8E', // Soft Coral
+        shade: '#DC8372',
+        left: '74%',
+        top: '18%',
+        stringHeight: 68,
+        altSway: false,
+      },
+      {
+        id: 4,
+        src: '4.jpg', // <-- Contoh format video .mp4 (bisa diganti .jpg atau .mp4 lainnya)
+        dummyEmoji: '🌙🎥',
+        dummyColors: ['#FCD5B5', '#D97757'],
+        date: '#04',
+        title: 'Favorite Photo of Us',
+        story: 'semoga kita bisa terus bikin banyak foto cute lain bareng yaa sayang 🫂💗',
+        type: 'plane',
+        color: '#FBD2B5', // Warm Apricot
+        shade: '#E6B28D',
+        left: '31%',
+        top: '18%',
+        stringHeight: 178,
+        altSway: true,
+      },
+      {
+        id: 5,
+        src: '5.jpeg', // <-- Bisa diganti menjadi .mp4 atau .jpg
+        dummyEmoji: '🍰💫',
+        dummyColors: ['#FFE6C7', '#F7B28E'],
+        date: '#05',
+        title: 'End of college era',
+        story: 'Thank you Surabaya dan UNAIR mempertemukan kita',
+        type: 'crane',
+        color: '#F7C59F', // Apricot Gold
+        shade: '#E0A479',
+        left: '67%',
+        top: '18%',
+        stringHeight: 172,
+        altSway: false,
+      },
+      {
+        id: 6,
+        src: '6.jpeg', // <-- Bisa diganti menjadi .mp4 atau .jpg
+        dummyEmoji: '💌🧡',
+        dummyColors: ['#FAD0B8', '#F3A847'],
+        date: '#06',
+        title: 'Walking into the future together',
+        story: 'Semoga kita bisa terus saling support, saling nguatin no matter what life throws at us 🫂💗',
+        type: 'plane',
+        color: '#F59E88', // Peachy Coral
+        shade: '#DC7F69',
+        left: '49%',
+        top: '17%',
+        stringHeight: 238,
+        altSway: true,
+      },
+    ];
+
+    // =================================================================
+    // 3. KONTROL MUSIK (LOVER - TAYLOR SWIFT)
+    // =================================================================
+    const bgMusic = document.getElementById('bgMusic');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const equalizer = document.getElementById('equalizer');
+    const audioMissingHint = document.getElementById('audioMissingHint');
+
+    let isPlaying = false;
+    let pausedForVideo = false;
+
+    function updateAudioUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        equalizer.classList.add('is-playing');
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        equalizer.classList.remove('is-playing');
+      }
+    }
+
+    function tryPlayMusic() {
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            updateAudioUI(true);
+            audioMissingHint.classList.add('hidden');
+          })
+          .catch(() => {
+            // Jika file mp3 belum tersedia di folder atau diblokir browser
+            updateAudioUI(false);
+            if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+              audioMissingHint.classList.remove('hidden');
+            }
+          });
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      pausedForVideo = false;
+      if (isPlaying) {
+        bgMusic.pause();
+        updateAudioUI(false);
+      } else {
+        tryPlayMusic();
+      }
+    });
+
+    // =================================================================
+    // 4. TAHAP 1 -> TAHAP 2: ANIMASI BUKA AMPLOP
+    // =================================================================
+    const landingScreen = document.getElementById('landingScreen');
+    const envelope = document.getElementById('envelope');
+    const mainContent = document.getElementById('mainContent');
+    let envelopeOpened = false;
+
+    function openEnvelopeFlow() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      // 1) Jalankan animasi amplop terbuka
+      envelope.classList.add('is-open');
+
+      // 2) Mulai putar lagu "Lover"
+      tryPlayMusic();
+
+      // 3) Transisi menuju halaman utama kartu ucapan
+      setTimeout(() => {
+        landingScreen.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+        mainContent.classList.remove('hidden');
+
+        requestAnimationFrame(() => {
+          mainContent.classList.remove('opacity-0');
+          audioPlayer.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+        });
+
+        setTimeout(() => {
+          landingScreen.classList.add('hidden');
+        }, 1000);
+      }, 950);
+    }
+
+    envelope.addEventListener('click', openEnvelopeFlow);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelopeFlow();
+      }
+    });
+
+    // =================================================================
+    // 5. RENDER 6 ORIGAMI DI DALAM BOTOL KACA
+    // =================================================================
+    const origamiLayer = document.getElementById('origamiLayer');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const allUnlockedBox = document.getElementById('allUnlockedBox');
+    const gallerySection = document.getElementById('gallerySection');
+    const openGalleryBtn = document.getElementById('openGalleryBtn');
+
+    const unlockedIds = new Set();
+    let confettiTriggered = false;
+
+    function getOrigamiSVG(type, fill, shade) {
+      if (type === 'crane') {
+        // Ilustrasi SVG Burung Bangau Kertas (Origami Crane)
+        return `
+          <svg viewBox="0 0 64 56" class="w-12 h-11 sm:w-14 sm:h-12 drop-shadow-md">
+            <!-- Sayap belakang -->
+            <polygon points="30,28 14,10 24,32" fill="${shade}" />
+            <!-- Badan & Leher -->
+            <polygon points="18,32 42,26 52,11 56,14 48,16 44,32 24,38" fill="${fill}" />
+            <!-- Ekor -->
+            <polygon points="24,38 6,22 18,32" fill="${shade}" />
+            <!-- Sayap depan -->
+            <polygon points="24,33 40,29 22,5 17,22" fill="${fill}" stroke="#FFF8F3" stroke-opacity="0.55" stroke-width="0.9" />
+            <!-- Garis lipatan halus -->
+            <line x1="22" y1="5" x2="29" y2="31" stroke="#432E25" stroke-opacity="0.12" stroke-width="1" />
+          </svg>
+        `;
+      }
+      // Ilustrasi SVG Pesawat Kertas (Origami Paper Plane)
+      return `
+        <svg viewBox="0 0 64 52" class="w-12 h-10 sm:w-14 sm:h-11 drop-shadow-md">
+          <!-- Sayap atas -->
+          <polygon points="6,26 58,10 38,44 26,33" fill="${fill}" stroke="#FFF8F3" stroke-opacity="0.6" stroke-width="0.9" />
+          <!-- Lipatan bayangan bawah -->
+          <polygon points="58,10 26,33 24,45" fill="${shade}" />
+          <!-- Sayap kanan lipatan -->
+          <polygon points="26,33 38,44 24,45" fill="${shade}" fill-opacity="0.85" />
+          <!-- Garis tengah pesawat -->
+          <line x1="6" y1="26" x2="58" y2="10" stroke="#FFF8F3" stroke-opacity="0.7" stroke-width="1" />
+        </svg>
+      `;
+    }
+
+    function renderOrigamis() {
+      origamiLayer.innerHTML = '';
+
+      MEMORIES.forEach((mem) => {
+        const isUnlocked = unlockedIds.has(mem.id);
+
+        const hanger = document.createElement('div');
+        hanger.className = `origami-hanger ${mem.altSway ? 'alt' : ''} absolute flex flex-col items-center pointer-events-none`;
+        hanger.style.left = mem.left;
+        hanger.style.top = mem.top;
+        hanger.style.marginLeft = '-28px'; // Centering anchor
+
+        // Benang halus gantungan
+        const thread = document.createElement('div');
+        thread.className = 'w-[1.5px] bg-gradient-to-b from-espresso/25 via-terracotta/45 to-terracotta/60';
+        thread.style.height = `${mem.stringHeight}px`;
+
+        // Tombol Origami yang dapat diklik
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Buka kenangan ${mem.id}: ${mem.title}`);
+        btn.className = 'origami-btn pointer-events-auto relative -mt-1 focus:outline-none group';
+
+        btn.innerHTML = `
+          ${getOrigamiSVG(mem.type, mem.color, mem.shade)}
+          ${
+            isUnlocked
+              ? `<span title="Sudah dibuka" class="star-unlocked absolute -top-2 -right-2 w-6 h-6 rounded-full bg-vanilla/95 border border-amberGlow flex items-center justify-center shadow-sm">
+                   <svg class="w-3.5 h-3.5 text-amberGlow" fill="currentColor" viewBox="0 0 24 24">
+                     <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>
+                   </svg>
+                 </span>`
+              : `<span class="absolute -bottom-1 right-0 w-2 h-2 rounded-full bg-amberGlow/80 animate-ping"></span>`
+          }
+        `;
+
+        btn.addEventListener('click', () => openMemoryModal(mem));
+
+        hanger.appendChild(thread);
+        hanger.appendChild(btn);
+        origamiLayer.appendChild(hanger);
+      });
+    }
+
+    // =================================================================
+    // 6. POP-UP KARTU POLAROID (FOTO & VIDEO) & PELACAK PROGRES
+    // =================================================================
+    const polaroidModal = document.getElementById('polaroidModal');
+    const polaroidModalCard = document.getElementById('polaroidModalCard');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalPhoto = document.getElementById('modalPhoto');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalDate = document.getElementById('modalDate');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalStory = document.getElementById('modalStory');
+
+    function setMemoryImageWithFallback(imgEl, memory) {
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = createDummyPhotoURI(
+          memory.src,
+          memory.dummyEmoji,
+          memory.dummyColors[0],
+          memory.dummyColors[1]
+        );
+      };
+      imgEl.src = memory.src;
+    }
+
+    function openMemoryModal(memory) {
+      const isVideo = isVideoMemory(memory);
+
+      // Reset state video terlebih dahulu
+      modalVideo.pause();
+      modalVideo.onerror = null;
+      modalVideo.removeAttribute('src');
+      modalVideo.load();
+
+      if (isVideo) {
+        // Jeda musik latar sementara saat membuka video agar audio tidak bertabrakan
+        if (isPlaying) {
+          pausedForVideo = true;
+          bgMusic.pause();
+          updateAudioUI(false);
+        }
+
+        modalPhoto.classList.add('hidden');
+        modalVideo.classList.remove('hidden');
+
+        // Jika file video .mp4 belum ada di folder, tampilkan dummy placeholder
+        modalVideo.onerror = function () {
+          modalVideo.onerror = null;
+          modalVideo.classList.add('hidden');
+          modalPhoto.classList.remove('hidden');
+          modalPhoto.src = createDummyPhotoURI(
+            memory.src,
+            memory.dummyEmoji,
+            memory.dummyColors[0],
+            memory.dummyColors[1]
+          );
+          if (pausedForVideo) {
+            tryPlayMusic();
+            pausedForVideo = false;
+          }
+        };
+
+        modalVideo.src = memory.src;
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.classList.add('hidden');
+        modalPhoto.classList.remove('hidden');
+        setMemoryImageWithFallback(modalPhoto, memory);
+      }
+
+      modalDate.textContent = memory.date;
+      modalBadge.textContent = `Memory #${memory.id} of 6`;
+      modalTitle.textContent = memory.title;
+      modalStory.textContent = memory.story;
+
+      // Tandai origami sebagai sudah dibuka
+      const newlyUnlocked = !unlockedIds.has(memory.id);
+      unlockedIds.add(memory.id);
+
+      if (newlyUnlocked) {
+        updateProgress();
+        renderOrigamis();
+      }
+
+      // Tampilkan modal dengan animasi halus
+      polaroidModal.classList.remove('hidden');
+      polaroidModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        polaroidModal.classList.remove('opacity-0');
+        polaroidModalCard.classList.remove('scale-95');
+        polaroidModalCard.classList.add('scale-100');
+      });
+    }
+
+    function closeMemoryModal() {
+      // Hentikan video ketika modal ditutup
+      modalVideo.pause();
+      modalVideo.onerror = null;
+      modalVideo.removeAttribute('src');
+      modalVideo.load();
+
+      // Lanjutkan musik latar jika sebelumnya dijeda karena video
+      if (pausedForVideo) {
+        tryPlayMusic();
+        pausedForVideo = false;
+      }
+
+      polaroidModal.classList.add('opacity-0');
+      polaroidModalCard.classList.remove('scale-100');
+      polaroidModalCard.classList.add('scale-95');
+
+      setTimeout(() => {
+        polaroidModal.classList.add('hidden');
+        polaroidModal.classList.remove('flex');
+
+        // Picu konfeti tepat saat user selesai membuka memori ke-6 dan menutup modal
+        if (unlockedIds.size === MEMORIES.length && !confettiTriggered) {
+          confettiTriggered = true;
+          launchSunsetConfetti();
+        }
+      }, 280);
+    }
+
+    closeModalBtn.addEventListener('click', closeMemoryModal);
+    polaroidModal.addEventListener('click', (e) => {
+      if (e.target === polaroidModal) closeMemoryModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !polaroidModal.classList.contains('hidden')) {
+        closeMemoryModal();
+      }
+    });
+
+    function updateProgress() {
+      const count = unlockedIds.size;
+      const total = MEMORIES.length;
+      progressText.textContent = `${count} / ${total} Memories Unlocked`;
+      progressBar.style.width = `${(count / total) * 100}%`;
+
+      if (count === total) {
+        allUnlockedBox.classList.remove('hidden');
+        buildClotheslineGallery();
+      }
+    }
+
+    // =================================================================
+    // 7. GALERI JEMURAN POLAROID DENGAN PENJEPIT HATI ORANYE (PORTRAIT)
+    // =================================================================
+    const clotheslineContainer = document.getElementById('clotheslineContainer');
+
+    function buildClotheslineGallery() {
+      clotheslineContainer.innerHTML = '';
+      // Bagi menjadi 2 baris jemuran (masing-masing 3 Polaroid)
+      const rows = [MEMORIES.slice(0, 3), MEMORIES.slice(3, 6)];
+      const tilts = ['-2.5deg', '1.8deg', '-1.6deg'];
+
+      rows.forEach((rowMemories) => {
+        const rowWrap = document.createElement('div');
+        rowWrap.className = 'relative pt-6';
+
+        // Tali jemuran melengkung lembut di belakang kartu Polaroid
+        rowWrap.innerHTML = `
+          <svg viewBox="0 0 1000 60" preserveAspectRatio="none" class="hidden md:block absolute top-3 left-0 w-full h-14 pointer-events-none">
+            <path d="M0,10 Q500,56 1000,10" fill="none" stroke="#C58B68" stroke-width="3" stroke-dasharray="6 3" />
+          </svg>
+        `;
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 md:gap-10 relative z-10 max-w-4xl mx-auto';
+
+        rowMemories.forEach((mem, idx) => {
+          const itemWrap = document.createElement('div');
+          itemWrap.className = 'flex flex-col items-center';
+
+          // Penjepit kayu hati oranye
+          const pin = document.createElement('div');
+          pin.className = 'relative z-20 -mb-3 flex flex-col items-center';
+          pin.innerHTML = `
+            <div class="w-4 h-4 bg-[#D99B72] rounded-t-sm border border-espresso/20 shadow-xs"></div>
+            <div class="w-7 h-7 -mt-1 rounded-full bg-terracotta text-vanilla flex items-center justify-center shadow-md border-2 border-vanilla text-xs">
+              🧡
+            </div>
+          `;
+
+          // Kartu Polaroid
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'polaroid-card w-full max-w-[260px] text-left focus:outline-none cursor-pointer';
+          card.style.transform = `rotate(${tilts[idx % tilts.length]})`;
+
+          // Rasio Portrait (3:4)
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'relative aspect-[3/4] w-full overflow-hidden rounded-xs bg-apricot/30 mb-3';
+
+          if (isVideoMemory(mem)) {
+            const video = document.createElement('video');
+            video.muted = true;
+            video.loop = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.preload = 'metadata';
+            video.className = 'w-full h-full object-cover object-top';
+
+            const badge = document.createElement('span');
+            badge.className = 'absolute top-2 right-2 px-2 py-0.5 rounded-full bg-espresso/65 text-vanilla text-[10px] font-sans font-semibold backdrop-blur-xs flex items-center gap-1';
+            badge.innerHTML = '<span>▶</span><span>Video</span>';
+
+            video.onerror = function () {
+              video.onerror = null;
+              const fallbackImg = document.createElement('img');
+              fallbackImg.alt = mem.title;
+              fallbackImg.className = 'w-full h-full object-cover object-top';
+              fallbackImg.src = createDummyPhotoURI(
+                mem.src,
+                mem.dummyEmoji,
+                mem.dummyColors[0],
+                mem.dummyColors[1]
+              );
+              video.replaceWith(fallbackImg);
+            };
+
+            video.src = mem.src;
+            imgWrap.appendChild(video);
+            imgWrap.appendChild(badge);
+          } else {
+            const img = document.createElement('img');
+            img.alt = mem.title;
+            img.className = 'w-full h-full object-cover object-top';
+            setMemoryImageWithFallback(img, mem);
+            imgWrap.appendChild(img);
+          }
+
+          const caption = document.createElement('div');
+          caption.innerHTML = `
+            <p class="font-sans text-[11px] font-semibold text-terracotta uppercase tracking-wider">${mem.date}</p>
+            <p class="font-hand text-xl text-espresso mt-0.5">${mem.title}</p>
+          `;
+
+          card.appendChild(imgWrap);
+          card.appendChild(caption);
+          card.addEventListener('click', () => openMemoryModal(mem));
+
+          itemWrap.appendChild(pin);
+          itemWrap.appendChild(card);
+          grid.appendChild(itemWrap);
+        });
+
+        rowWrap.appendChild(grid);
+        clotheslineContainer.appendChild(rowWrap);
+      });
+    }
+
+    openGalleryBtn.addEventListener('click', () => {
+      gallerySection.classList.remove('hidden');
+      launchSunsetConfetti();
+      setTimeout(() => {
+        gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    });
+
+    // =================================================================
+    // 8. EFEK KONFETI SUNSET GOLD & PEACH (HTML5 CANVAS)
+    // =================================================================
+    function launchSunsetConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#F3A847', '#D97757', '#F7B28E', '#F29E8E', '#FFF8F3', '#FFE0A3'];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5 - 20,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 6 + 4,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: Math.random() * 3.5 + 2.2,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.14,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        opacity: 1,
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        frame++;
+
+        particles.forEach((p) => {
+          p.x += p.vx + Math.sin(frame * 0.03 + p.y * 0.01) * 0.6;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (frame > 130) {
+            p.opacity -= 0.015;
+          }
+
+          if (p.y < canvas.height + 30 && p.opacity > 0) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+
+        if (active) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animate();
+    }
+
+    // Inisialisasi awal gantungan origami
+    renderOrigamis();
+  </script>
+</body>
+</html>
